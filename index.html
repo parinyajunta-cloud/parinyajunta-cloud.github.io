@@ -1,4 +1,5 @@
 <title>Parinya Junta Portfolio</title>
+<meta name="claude:search" content="A playful, dreamy Y2K collage-style personal portfolio for a content marketer. It opens with a fridge-door intro, then has about, work, certificate, lifestyle and contact pages with scrapbook stickers, a folder deck and a retro computer. Also known as an online resume or creative portfolio website.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&family=Prompt:wght@400;500;600;700;800&display=swap">
 <style>
@@ -935,6 +936,28 @@ html.gate-lock,html.gate-lock body{overflow:hidden;height:100%}
 .en-foot p{margin:0;font:500 14px/1.3 var(--ff-sans);letter-spacing:.04em;white-space:nowrap}
 @supports(-webkit-touch-callout:none){.endless{overflow:visible;clip-path:inset(0)}}
 [hidden]{display:none!important}
+
+/* ---- DMC folders ---- */
+.dfdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,9vw,110px) clamp(14px,4vw,56px);max-width:840px;margin:18px auto 0;padding-top:10px}
+.dfdhint{margin:26px 0 0;font:600 13px/1.4 Prompt,sans-serif;letter-spacing:.04em;color:#2a2f55;background:rgba(255,255,255,.85);display:inline-block;padding:7px 14px;border-radius:999px}
+.dfd{position:relative;aspect-ratio:1/1.12;container-type:inline-size;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;perspective:900px;margin-top:8px}
+.dfd-back{position:absolute;left:0;right:0;bottom:0;height:64%;background:#e6d8c3;border-radius:6cqw 6cqw 7cqw 7cqw;z-index:1;box-shadow:0 14px 26px rgba(40,30,15,.28)}
+.dfd-back::before{content:"";position:absolute;left:0;top:-7.5cqw;width:46%;height:9cqw;background:#e6d8c3;border-radius:5cqw 7cqw 0 0;clip-path:polygon(0 0,86% 0,100% 100%,0 100%)}
+.dfd-items{position:absolute;inset:0;z-index:2;pointer-events:none}
+.dfd-items img{position:absolute;left:var(--x);width:var(--w);height:auto;bottom:calc(43% + var(--lift,0%)*.45);transform:rotate(var(--r,0deg)) translateY(0);transform-origin:50% 100%;z-index:var(--z,1);filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));border-radius:1.2cqw;transition:bottom .6s cubic-bezier(.2,.9,.25,1.25) calc(var(--i,0)*45ms),transform .6s cubic-bezier(.2,.9,.25,1.25) calc(var(--i,0)*45ms)}
+.dfd.open .dfd-items,.dfd.hov .dfd-items{pointer-events:auto}
+.dfd.open .dfd-items img,.dfd.hov .dfd-items img{bottom:calc(52% + var(--lift,0%)*.8);transform:rotate(calc(var(--r,0deg)*1.2)) scale(1.07);cursor:zoom-in}
+.dfd-front{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:3;background:linear-gradient(180deg,#54482f,#463b27);border-radius:6cqw;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.9,.25,1.2);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 -6px 14px rgba(0,0,0,.12);color:#fff6e8;padding:7cqw 0 0 8cqw}
+.dfd.open .dfd-front,.dfd.hov .dfd-front{transform:rotateX(-11deg)}
+.dfd-front em{display:block;font:italic 600 6.2cqw/1 "Playfair Display",serif;opacity:.92;margin-bottom:1.4cqw}
+.dfd-front strong{display:block;font:800 12.5cqw/.98 Prompt,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.dfd-clip{position:absolute;right:11%;top:-5cqw;width:5cqw;height:15cqw;border:.9cqw solid #fff;border-radius:3cqw;opacity:.95}
+.dfd-clip::after{content:"";position:absolute;left:50%;top:3cqw;width:2cqw;height:9cqw;border:.9cqw solid #fff;border-top:0;border-radius:0 0 2cqw 2cqw;transform:translateX(-50%)}
+.dfd:focus-visible .dfd-back{outline:3px solid #2a3fe0;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.dfd-items img,.dfd-front{transition:none!important}}
+.dfdtag{display:flex;flex-direction:column;align-items:center;gap:4px;width:max-content;margin:34px auto 0;font:600 14px/1 Prompt,sans-serif;color:#111}
+.dfdtag span{background:#fff;border:1.5px solid #111;border-radius:999px;padding:9px 26px}
+.dfdtag i{font-style:normal;font-size:18px}
 </style>
 <!-- sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1207,8 +1230,32 @@ html.gate-lock,html.gate-lock body{overflow:hidden;height:100%}
 <section class="view" id="view-work" data-view="work" hidden>
   <nav class="subnav" aria-label="เมนูย่อยของ work"><a href="#work" aria-current="page">Work</a><a href="#certificate">Certificate</a></nav>
   <nav class="jump" aria-label="Jump to a job">
-    <a href="#s-spu" data-j>SPU 2026</a><a href="#s-positif" data-j>Positif 2026</a><a href="#s-rf" data-j>Real Factory 2024–25</a><a href="#s-dm" data-j>DailyMu</a><a href="#s-mc" data-j>MuCard</a><a href="#s-pk" data-j>Plakodkang</a><a href="#s-intern" data-j>Go Went Go 2022</a><a href="#s-kku" data-j>KKU 2020–22</a>
+    <a href="#s-dmc" data-j>DMC 2026–ปัจจุบัน</a><a href="#s-spu" data-j>SPU 2026</a><a href="#s-rf" data-j>Real Factory 2024–25</a><a href="#s-dm" data-j>DailyMu</a><a href="#s-mc" data-j>MuCard</a><a href="#s-pk" data-j>Plakodkang</a><a href="#s-intern" data-j>Go Went Go 2022</a><a href="#s-kku" data-j>KKU 2020–22</a>
   </nav>
+
+  <!-- Digital and Marketing Company Limited -->
+  <section class="scene s-teal" id="s-dmc">
+    <div class="deco floaty" style="right:4%;top:6%;width:50px;--r:10deg"><svg viewBox="0 0 100 100"><use href="#i-star"/></svg></div>
+    <div class="inner">
+      <div class="shead">
+        <div class="year" style="--yc:#8a5cf0"><span>2026</span></div>
+        <div>
+          <h2 class="tag" style="font-size:clamp(20px,3vw,36px)">Digital and Marketing Company Limited</h2><br>
+          <div class="paper sub">Marketing Assistant · ก.ค. 2026 – ปัจจุบัน</div>
+          <ul class="bul">
+            <li><b>KOL &amp; Influencer Coordination:</b> คัดเลือก ติดต่อประสานงาน และเจรจาต่อรองกับ KOLs/Influencers รวมถึงจัดทำบรีฟงาน (Creative Brief) และติดตามการส่งมอบคอนเทนต์ให้ตรงตามเป้าหมายและระยะเวลาที่กำหนด</li>
+            <li><b>Social Media &amp; Content Management:</b> วางแผนและผลิตคอนเทนต์ลงบนช่องทางโซเชียลมีเดีย พร้อมดูแลความเคลื่อนไหวของเพจ (Run Page) เพื่อสร้างการรับรู้และเพิ่มการมีส่วนร่วมกับกลุ่มเป้าหมาย</li>
+            <li><b>Member Acquisition Campaigns:</b> ร่วมคิดค้นและดำเนินแคมเปญการตลาดและโปรโมชัน เพื่อดึงดูดลูกค้าใหม่ เพิ่มยอดการสมัครสมาชิก และกระตุ้นให้เกิดการใช้บริการอย่างต่อเนื่อง</li>
+            <li><b>Event &amp; Internal Activity Management:</b> วางแผน ประสานงาน และดูแลการดำเนินงานจัดอีเวนต์ รวมถึงกิจกรรมภายในองค์กรต่างๆ ให้สำเร็จลุล่วงตามเป้าหมายและงบประมาณ</li>
+            <li><b>Competitor &amp; Market Analysis:</b> ศึกษาและวิเคราะห์คู่แข่งในตลาด ทั้งกลยุทธ์การตลาด คอนเทนต์ และโปรโมชัน เพื่อนำข้อมูลมาพัฒนาและปรับปรุงแผนงานของแบรนด์ให้แข่งขันได้อย่างมีประสิทธิภาพ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dfdtag"><span>eightcap</span><i>↓</i><span>2026</span></div>
+      <div class="dfdgrid"><div class="dfd" tabindex="0" role="button" aria-expanded="false" aria-label="เปิดแฟ้ม Content"><div class="dfd-back"></div><div class="dfd-items"><img data-zoom loading="lazy" src="img/dmc_c_a.jpg" alt="Content 1" style="--x:0%;--w:32%;--r:-10deg;--lift:0%;--z:1;--i:0"><img data-zoom loading="lazy" src="img/dmc_c_b.jpg" alt="Content 2" style="--x:13.6%;--w:32%;--r:-6deg;--lift:4%;--z:2;--i:1"><img data-zoom loading="lazy" src="img/dmc_c_c.jpg" alt="Content 3" style="--x:27.2%;--w:32%;--r:-2deg;--lift:8%;--z:3;--i:2"><img data-zoom loading="lazy" src="img/dmc_c_d.jpg" alt="Content 4" style="--x:40.8%;--w:32%;--r:2deg;--lift:8%;--z:4;--i:3"><img data-zoom loading="lazy" src="img/dmc_c_e.jpg" alt="Content 5" style="--x:54.4%;--w:32%;--r:6deg;--lift:4%;--z:5;--i:4"><img data-zoom loading="lazy" src="img/dmc_c_f.jpg" alt="Content 6" style="--x:68%;--w:32%;--r:10deg;--lift:0%;--z:6;--i:5"></div><div class="dfd-front"><i class="dfd-clip"></i><em>eightcap</em><strong>Content</strong></div></div><div class="dfd" tabindex="0" role="button" aria-expanded="false" aria-label="เปิดแฟ้ม Market Strategy"><div class="dfd-back"></div><div class="dfd-items"><img data-zoom loading="lazy" src="img/dmc_m_e.jpg" alt="Competitor map" style="--x:62%;--w:34%;--r:8deg;--lift:2%;--z:1;--i:0"><img data-zoom loading="lazy" src="img/dmc_m_a.jpg" alt="Logo direction" style="--x:3%;--w:44%;--r:-7deg;--lift:6%;--z:2;--i:1"><img data-zoom loading="lazy" src="img/dmc_m_b.jpg" alt="Who are we building for" style="--x:30%;--w:44%;--r:-2deg;--lift:16%;--z:3;--i:2"><img data-zoom loading="lazy" src="img/dmc_m_c.jpg" alt="Business model canvas" style="--x:54%;--w:44%;--r:5deg;--lift:8%;--z:4;--i:3"><img data-zoom loading="lazy" src="img/dmc_m_d.jpg" alt="Roadmap" style="--x:14%;--w:44%;--r:-3deg;--lift:22%;--z:5;--i:4"></div><div class="dfd-front"><i class="dfd-clip"></i><em>eightcap</em><strong>Market Strategy</strong></div></div><div class="dfd" tabindex="0" role="button" aria-expanded="false" aria-label="เปิดแฟ้ม Campaign"><div class="dfd-back"></div><div class="dfd-items"><img data-zoom loading="lazy" src="img/dmc_p_b.jpg" alt="Campaign football cup" style="--x:0%;--w:46%;--r:-9deg;--lift:4%;--z:1;--i:0"><img data-zoom loading="lazy" src="img/dmc_p_a.jpg" alt="Campaign night live" style="--x:30%;--w:34%;--r:0deg;--lift:12%;--z:3;--i:1"><img data-zoom loading="lazy" src="img/dmc_p_c.jpg" alt="Campaign game screen" style="--x:54%;--w:44%;--r:8deg;--lift:2%;--z:2;--i:2"></div><div class="dfd-front"><i class="dfd-clip"></i><em>eightcap</em><strong>Campaign</strong></div></div><div class="dfd" tabindex="0" role="button" aria-expanded="false" aria-label="เปิดแฟ้ม KOL"><div class="dfd-back"></div><div class="dfd-items"><img data-zoom loading="lazy" src="img/dmc_k_a.png" alt="KOL" style="--x:26%;--w:48%;--r:0deg;--lift:16%;--z:1;--i:0"><img data-zoom loading="lazy" src="img/dmc_k_b.png" alt="KOL" style="--x:-2%;--w:32%;--r:-6deg;--lift:2%;--z:2;--i:1"><img data-zoom loading="lazy" src="img/dmc_k_c.png" alt="KOL" style="--x:24%;--w:34%;--r:-3deg;--lift:0%;--z:3;--i:2"><img data-zoom loading="lazy" src="img/dmc_k_d.png" alt="KOL" style="--x:52%;--w:34%;--r:3deg;--lift:2%;--z:4;--i:3"><img data-zoom loading="lazy" src="img/dmc_k_e.png" alt="KOL" style="--x:70%;--w:28%;--r:8deg;--lift:0%;--z:5;--i:4"></div><div class="dfd-front"><i class="dfd-clip"></i><em>eightcap</em><strong>KOL</strong></div></div></div>
+      <p class="dfdhint">✦ แตะหรือเอาเมาส์ชี้ที่แฟ้มเพื่อเปิดดูผลงาน แล้วกดที่รูปเพื่อดูภาพใหญ่</p>
+    </div>
+  </section>
 
   <!-- SPU -->
   <section class="scene s-white" id="s-spu" data-logo="img/spu_logo.jpg" style="--yc:#e6007e">
@@ -1219,7 +1266,7 @@ html.gate-lock,html.gate-lock body{overflow:hidden;height:100%}
         <div class="year" style="--yc:#e6007e"><span>2026</span></div>
         <div>
           <h2 class="tag" style="font-size:clamp(22px,3.2vw,38px)">Sripatum University</h2><br>
-          <div class="paper sub">Marketing Communication · เริ่ม เม.ย. 2026</div>
+          <div class="paper sub">Marketing Communication · ม.ค. – มิ.ย. 2026</div>
           <ul class="bul">
             <li><b>วางแผนและสร้างสรรค์คอนเทนต์</b> เชิงกลยุทธ์เพื่อการสื่อสารการตลาด ทั้งสื่อออนไลน์และออฟไลน์ เพื่อสร้างภาพลักษณ์ที่ดีให้องค์กร</li>
             <li>จัดทำบรีฟรายละเอียดสำหรับงานวิดีโอและ Banner ประสานงานกับทีมโปรดักชันและกราฟิกดีไซเนอร์ ให้สื่อตรงตามอัตลักษณ์ของแบรนด์</li>
@@ -1229,48 +1276,6 @@ html.gate-lock,html.gate-lock body{overflow:hidden;height:100%}
         </div>
       </div>
       <div class="mason" id="spu-gal" data-imgs="spu17_g,spu16_d,spu17_e,spu16_e,spu17_a,spu16_a,spu16_b,spu16_c,spu17_f,spu16_f,spu17_b,spu17_c,spu17_d,spu17_h,spu16_g" data-alt="SPU content"></div>
-    </div>
-  </section>
-
-  <!-- Positif -->
-  <section class="scene s-teal" id="s-positif" data-logo="img/pos_logo.jpg">
-    <div class="deco floaty" style="right:4%;top:6%;width:50px;--r:10deg"><svg viewBox="0 0 100 100"><use href="#i-star"/></svg></div>
-    <div class="inner">
-      <div class="shead">
-        <div class="year" style="--yc:#8a5cf0"><span>2026</span></div>
-        <div>
-          <h2 class="tag">Positif · Chanwanich</h2><br>
-          <div class="paper sub">Content Creator &amp; Marketing · ม.ค. – มี.ค. 2026</div>
-          <ul class="bul">
-            <li><b>วางกลยุทธ์คอนเทนต์</b>ให้แบรนด์ Positif จัดทำ Mood Board และวางโครงสร้าง Content Pillar เพื่อสร้างอัตลักษณ์แบรนด์ให้ชัดเจนและโดดเด่นในตลาด</li>
-            <li>ออกแบบแคมเปญการตลาดเพื่อสร้างการรับรู้แบรนด์ (Brand Awareness) และเพิ่มยอดการมีส่วนร่วม (Engagement) ของกลุ่มเป้าหมาย</li>
-            <li>รับผิดชอบการผลิตวิดีโอคอนเทนต์ครบวงจร ตั้งแต่เขียนสคริปต์ที่มี Hook ดึงดูดใจ ไปจนถึงการตัดต่ออย่างมืออาชีพ</li>
-            <li>บริหารจัดการและจัดทำบรีฟ (Page Briefing) สำหรับการรันเพจโซเชียลมีเดีย เพื่อคุมทิศทางการสื่อสารและมาตรฐานคุณภาพของคอนเทนต์</li>
-          </ul>
-        </div>
-      </div>
-      <div class="cols">
-        <div class="slides" id="pos-gal" data-imgs="pos_a,pos_b,pos_c,pos_d,pos_e,pos_f" data-alt="Positif strategy slide"></div>
-        <div>
-          <div class="pillars" aria-label="Content pillar split">
-            <h4>Content Pillar ที่วางให้ Positif</h4>
-            <div class="bar"><span>Educate</span><div><i style="--c:#e0525a;--w:100%"></i></div><b>40%</b></div>
-            <div class="bar"><span>Engagement</span><div><i style="--c:#2a3fe0;--w:100%"></i></div><b>40%</b></div>
-            <div class="bar"><span>Product Sales</span><div><i style="--c:#f2c230;--w:37.5%"></i></div><b>15%</b></div>
-            <div class="bar"><span>Brand Story</span><div><i style="--c:#2ea05a;--w:12.5%"></i></div><b>5%</b></div>
-          </div>
-          <p class="subnote">แคมเปญ "The Positif Journey" · 30 วันเปลี่ยนข้อเข่าให้เป็นข้อดี ใช้รูปแบบ Win-Win Barter ให้อาสาสมัครรีวิวต่อเนื่อง 1 เดือน เปลี่ยนต้นทุนสินค้าให้เป็นคอนเทนต์ที่ต่อยอดได้</p>
-        </div>
-      </div>
-      <div class="poskv">
-        <h4>Key Visual · Positif Daily Energy</h4>
-        <div class="kvgrid">
-          <figure class="kv0"><img data-zoom loading="lazy" src="img/pos_kv0.jpg" alt="Positif key visual: For Your Daily, For Your Positif Energy"></figure>
-          <figure style="--r:-1.2deg"><img data-zoom loading="lazy" src="img/pos_kv1.jpg" alt="Positif Alpha Lipo Acid + CoQ10 post"></figure>
-          <figure style="--r:.8deg"><img data-zoom loading="lazy" src="img/pos_kv2.jpg" alt="Positif Collagen post"></figure>
-          <figure style="--r:-.6deg"><img data-zoom loading="lazy" src="img/pos_kv3.jpg" alt="Positif Lycopene post"></figure>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1665,7 +1670,7 @@ $$('.captcha[data-imgs]').forEach(function(el){
       if(!n){msg.textContent='เลือกอย่างน้อย 1 ภาพก่อนนะ';msg.classList.add('err');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');return}
       msg.classList.remove('err');msg.textContent='✓ ถูกต้องทั้งหมด คุณไม่ใช่หุ่นยนต์';el.classList.add('done');
       if(el.dataset.go){
-        var first=$('.tile.on img',el),nm=(first.getAttribute('src').match(/img\/([a-z]+)/)||[])[1],MAP={dm:['s-dm','DailyMu'],mc:['s-mc','MuCard'],pk:['s-pk','Plakodkang'],spu:['s-spu','SPU'],pos:['s-positif','Positif']},hit=MAP[nm];
+        var first=$('.tile.on img',el),nm=(first.getAttribute('src').match(/img\/([a-z]+)/)||[])[1],MAP={dm:['s-dm','DailyMu'],mc:['s-mc','MuCard'],pk:['s-pk','Plakodkang'],spu:['s-spu','SPU']},hit=MAP[nm];
         if(hit){msg.textContent='✓ ไม่ใช่หุ่นยนต์ · ไปดูผลงาน '+hit[1];
           setTimeout(function(){location.hash='work';setTimeout(function(){var t=document.getElementById(hit[0]);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},160)},650)}
       }
@@ -1814,14 +1819,14 @@ if('IntersectionObserver' in window&&!reduce){
     chrome(34,376)+'<div class="gshade"></div></div><div class="gback"></div>';
   var bot='<div class="gfront">'+noise+chrome(34,90)+
     '<div class="rc" style="left:288px;top:150px;--r:4deg"><span class="clip"></span><div class="rc-in"><div class="h"><span>RECEIPT</span><span>No. 2026</span></div><h4>Portfolio<br>Market</h4>'+
-    '<p><span>Sripatum Univ.</span><em>2026</em></p><p><span>Positif</span><em>2026</em></p><p><span>Real Factory</span><em>24–25</em></p><p><span>DailyMu</span><em>2025</em></p><p><span>MuCard</span><em>2025</em></p><p><span>Plakodkang</span><em>2025</em></p><p><span>Internships ×5</span><em>20–22</em></p>'+
+    '<p><span>Digital &amp; Marketing Co.</span><em>26–now</em></p><p><span>Sripatum Univ.</span><em>2026</em></p><p><span>Real Factory</span><em>24–25</em></p><p><span>DailyMu</span><em>2025</em></p><p><span>MuCard</span><em>2025</em></p><p><span>Plakodkang</span><em>2025</em></p><p><span>Internships ×5</span><em>20–22</em></p>'+
     '<p class="tot"><span>TOTAL</span><em>Open to work</em></p><div class="bar"></div><small>THANK YOU, SEE YOU SOON!</small></div></div>'+
     '<div class="pol" style="left:56px;top:192px;width:150px;--r:-5deg"><span class="tape" style="--tr:-6deg"></span><img src="img/mc_post3.jpg" alt=""><i>MuCard</i></div>'+
     '<svg style="position:absolute;left:36px;top:396px;width:260px;transform:rotate(-9deg);filter:drop-shadow(0 10px 8px rgba(50,35,20,.4))" viewBox="-14 -14 278 258" aria-hidden="true"><defs><pattern id="gbl" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#bcd7f3"/><rect width="18" height="36" fill="#fff" opacity=".55"/><rect width="36" height="18" fill="#fff" opacity=".55"/></pattern></defs>'+
       '<path id="gh" d="M125 214C20 140 8 80 8 58 8 28 34 8 66 8c26 0 46 14 59 34C138 22 158 8 184 8c32 0 58 20 58 50 0 22-12 82-117 156z" fill="#fff" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>'+
       '<path d="M125 214C20 140 8 80 8 58 8 28 34 8 66 8c26 0 46 14 59 34C138 22 158 8 184 8c32 0 58 20 58 50 0 22-12 82-117 156z" fill="url(#gbl)" stroke="#d0192b" stroke-width="15" stroke-dasharray="0 14" stroke-linecap="round" stroke-linejoin="round"/>'+
       '<text x="125" y="92" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-weight="700" font-size="34" fill="#c1121f" transform="rotate(-10 125 92)">Pleum loves</text><text x="125" y="134" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-weight="700" font-size="34" fill="#c1121f" transform="rotate(-10 125 134)">content ♥</text></svg>'+
-    '<span class="rm" style="left:230px;top:318px;width:60px;height:60px"><img src="img/pk_logo.jpg" alt=""></span><span class="rm" style="left:70px;top:610px;width:58px;height:58px"><img src="img/pos_logo.jpg" alt=""></span>'+
+    '<span class="rm" style="left:230px;top:318px;width:60px;height:60px"><img src="img/pk_logo.jpg" alt=""></span>'+
     '<div class="sticky" style="left:336px;top:596px;--r:-4deg"><span class="tape" style="--tr:3deg"></span>เปิดรับงานอยู่นะ ✦</div><div class="gshade"></div></div><div class="gback"></div>';
   gate.innerHTML='<div class="gbg"></div><div class="gscene" id="gscene"><div class="gstage" id="gstage">'+wall+
     '<div class="gdoors"><div class="gleaf b" id="gbot">'+bot+'</div><div class="gleaf t" id="gtop">'+top+'</div></div></div></div>'+
@@ -2246,7 +2251,7 @@ function textRects(host,hr){
     if(!/\S/.test(n.nodeValue))continue;var e=n.parentElement;if(!e||e.closest('.props,.scene-stk,.stk,svg,script,style,.lap,.kb'))continue;
     rg.selectNodeContents(n);var rs=rg.getClientRects();for(var i=0;i<rs.length;i++){var r=rs[i];if(r.width<2||r.height<2)continue;out.push([r.left-hr.left,r.top-hr.top,r.right-hr.left,r.bottom-hr.top])}
   }
-  host.querySelectorAll('.ob,.btn,button,input,.paper,.year,.tag,.tdeck,.kvgrid figure,.poskv h4').forEach(function(e){if(e.closest('.props,.scene-stk,.stk,.kb'))return;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)out.push([r.left-hr.left,r.top-hr.top,r.right-hr.left,r.bottom-hr.top])});
+  host.querySelectorAll('.ob,.btn,button,input,.paper,.year,.tag,.tdeck,.dfd').forEach(function(e){if(e.closest('.props,.scene-stk,.stk,.kb'))return;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)out.push([r.left-hr.left,r.top-hr.top,r.right-hr.left,r.bottom-hr.top])});
   return out;
 }
 function hit(a,b,pad){return a[0]<b[2]+pad&&a[2]>b[0]-pad&&a[1]<b[3]+pad&&a[3]>b[1]-pad}
@@ -2421,4 +2426,13 @@ function initMap(){
 
 route();
 })();
+</script>
+<script>
+(function(){var fs=document.querySelectorAll('.dfd');if(!fs.length)return;
+fs.forEach(function(f){
+  function set(on){f.classList.toggle('open',on);f.setAttribute('aria-expanded',on?'true':'false')}
+  f.addEventListener('click',function(e){var im=e.target.closest('img[data-zoom]');if(im&&(f.classList.contains('open')||f.classList.contains('hov')))return;set(!f.classList.contains('open'))});
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!f.classList.contains('open'))}});
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches){f.addEventListener('mouseenter',function(){f.classList.add('hov')});f.addEventListener('mouseleave',function(){f.classList.remove('hov')})}
+});})();
 </script>
